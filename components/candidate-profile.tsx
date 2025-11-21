@@ -65,7 +65,7 @@ export function CandidateProfile({
       // Create a proper resume download
       const link = document.createElement("a")
       link.href = `/api/download-resume/${candidate.id}`
-      link.download = `${candidate.name.replace(" ", "_")}_Resume.docx`
+      link.download = `${candidate.name.replace(/\s+/g, "_")}_Resume.pdf`
       link.target = "_blank"
       document.body.appendChild(link)
       link.click()
@@ -74,6 +74,7 @@ export function CandidateProfile({
   }
 
   const getGenderIcon = (name: string) => {
+    if (!name) return "👨‍💼"
     const femaleNames = [
       "sarah",
       "emily",
@@ -96,6 +97,7 @@ export function CandidateProfile({
   }
 
   const capitalizeSkill = (skill: string) => {
+    if (!skill) return ""
     return skill.charAt(0).toUpperCase() + skill.slice(1)
   }
 

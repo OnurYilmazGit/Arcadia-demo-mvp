@@ -98,9 +98,9 @@ async function fetchFromVercelBlob(fileName: string): Promise<{
   return null
 }
 
-export async function GET(request: NextRequest, { params }: { params: { candidateId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ candidateId: string }> }) {
   try {
-    const { candidateId } = params
+    const { candidateId } = await params
 
     console.log(`Download request for candidate: ${candidateId}`)
 
@@ -159,7 +159,7 @@ export async function GET(request: NextRequest, { params }: { params: { candidat
       {
         error: "Failed to download resume from Vercel Blob Storage",
         details: error instanceof Error ? error.message : "Unknown error",
-        candidateId: params.candidateId,
+        candidateId: (await params).candidateId,
         timestamp: new Date().toISOString(),
       },
       { status: 500 },

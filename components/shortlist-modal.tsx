@@ -54,6 +54,7 @@ export function ShortlistModal({ isOpen, onClose, allCandidates }: ShortlistModa
   }
 
   const getGenderIcon = (name: string) => {
+    if (!name) return "👨‍💼"
     const femaleNames = [
       "sarah",
       "emily",
