@@ -136,22 +136,32 @@ export default function HomePage() {
   const handleCandidateSelect = (candidate: Candidate) => {
     setSelectedCandidate(candidate)
     const displayIndex = displayCandidates.findIndex((c) => c.id === candidate.id)
-    setSelectedCandidateRank(displayIndex + 1)
+    setSelectedCandidateRank(displayIndex >= 0 ? displayIndex + 1 : 1)
   }
 
   const handleShortlistToggle = (candidateId: string) => {
     candidateService.shortlistManager.toggleShortlist(candidateId)
   }
 
-  const handleDownloadResume = (candidateId: string) => {
-    const resumeUrl = candidateService.getResumeUrl(candidateId)
-    if (resumeUrl === "#") {
-      console.error(`No resume found for candidate: ${candidateId}`)
-      return
+  const handleDownloadResume = async (candidateId: string) => {
+    try {
+      const link = document.createElement("a")
+      link.href = `/api/download-resume/${candidateId}`
+      link.download = `${candidateId}_resume.pdf`
+      link.target = "_blank"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(`Failed to download resume for candidate: ${candidateId}`, error)
+      // Fallback: try direct blob URL
+      const resumeUrl = candidateService.getResumeUrl(candidateId)
+      if (resumeUrl !== "#") {
+        window.open(resumeUrl, "_blank")
+      } else {
+        alert("Resume not available for this candidate.")
+      }
     }
-
-    // Open PDF in new tab for download
-    window.open(resumeUrl, "_blank")
   }
 
   const getMatchedCandidateDetails = (candidateId: string): MatchedCandidate | undefined => {

@@ -21,7 +21,8 @@ interface CompareCandidatesModalProps {
 export function CompareCandidatesModal({ isOpen, onClose, candidates }: CompareCandidatesModalProps) {
   if (!isOpen) return null
 
-  const gridColsClass = `md:grid-cols-${Math.min(candidates.length, 3)}`
+  const candidateCount = Math.min(candidates.length, 3)
+  const gridColsClass = candidateCount === 1 ? "md:grid-cols-1" : candidateCount === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
 
   const getMatchLabelColor = (percentage: number): string => {
     if (percentage > 85) return "bg-gradient-to-r from-[var(--accent-gold)] to-[var(--accent-gold)]/80 text-white"

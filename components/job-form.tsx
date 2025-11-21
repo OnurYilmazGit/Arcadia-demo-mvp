@@ -206,18 +206,22 @@ Preferred Skills:
           <div>
             <label className="block text-lg font-medium text-[var(--text-primary)] mb-4">Work Arrangement</label>
             <div className="flex gap-4">
-              {["On-site", "Hybrid", "Remote"].map((type) => (
+              {[
+                { label: "On-site", value: "onsite" as const },
+                { label: "Hybrid", value: "hybrid" as const },
+                { label: "Remote", value: "remote" as const },
+              ].map(({ label, value }) => (
                 <button
-                  key={type}
+                  key={value}
                   type="button"
-                  onClick={() => setWorkType(type.toLowerCase() as "remote" | "onsite" | "hybrid")}
+                  onClick={() => setWorkType(value)}
                   className={`flex-1 py-3 px-6 rounded-full font-medium transition-all text-base ${
-                    workType === type.toLowerCase()
+                    workType === value
                       ? "gradient-button text-white"
                       : "glass-button text-[var(--text-secondary)] hover:bg-white/5"
                   }`}
                 >
-                  {type}
+                  {label}
                 </button>
               ))}
             </div>
